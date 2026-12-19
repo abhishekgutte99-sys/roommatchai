@@ -1,0 +1,6 @@
+{
+  "name": "RoomMatch AI",
+  "description": "Location-based flatmate and roommate finder with natural-language search, lifestyle compatibility analysis, and in-app chat.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
