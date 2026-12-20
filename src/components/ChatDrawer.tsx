@@ -66,6 +66,15 @@ export function ChatDrawer({
     }
   }, [open, conversation?.messages.length]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open || !listing) return null;
 
   const status = conversation?.status ?? 'none';
@@ -100,14 +109,14 @@ export function ChatDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/55 backdrop-blur-sm rm-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label={`Conversation with ${listing.hostName}`}
     >
       <div className="flex-1" onClick={onClose} aria-hidden="true" />
 
-      <div className="w-full max-w-md h-full flex flex-col bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div className="rm-drawer-enter w-full max-w-md h-full flex flex-col bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-slate-800 shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-3 min-w-0">

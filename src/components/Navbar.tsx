@@ -36,19 +36,19 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-slate-200/80 dark:border-slate-800/90 bg-white/85 dark:bg-[#0B1120]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 h-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/88 dark:bg-[#070D19]/88 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element brand wordmark */}
+        {/* Zone 1: Single-element wordmark */}
         <button
           type="button"
           onClick={() => handleNav('discover')}
-          className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded"
+          className="font-display text-[19px] font-extrabold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded"
         >
           RoomMatch AI
         </button>
 
-        {/* Zone 2: Clean single-line text navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        {/* Zone 2: Clean single-line navigation */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -58,8 +58,8 @@ export function Navbar({
                 onClick={() => handleNav(item.id)}
                 className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded ${
                   isActive
-                    ? 'text-teal-700 dark:text-teal-300'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'text-slate-950 dark:text-white font-semibold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
                 {item.label}
@@ -74,12 +74,12 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Zone 3: Single primary CTA (+ mobile menu button) */}
+        {/* Zone 3: Single primary action */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenCreate}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-teal-700 hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1120]"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-slate-950 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#070D19]"
           >
             {primaryCtaLabel}
           </button>
@@ -95,9 +95,8 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile navigation dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 py-3 space-y-1 shadow-lg">
+        <div className="md:hidden rm-fade-in border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 py-3 space-y-1 shadow-xl">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -107,7 +106,7 @@ export function Navbar({
                 onClick={() => handleNav(item.id)}
                 className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
+                    ? 'bg-teal-50 text-teal-900 dark:bg-teal-950/60 dark:text-teal-300 font-semibold'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
@@ -121,7 +120,7 @@ export function Navbar({
               setMobileMenuOpen(false);
               onOpenCreate();
             }}
-            className="w-full mt-2 px-4 py-2.5 text-sm font-medium text-white bg-teal-700 hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 rounded-lg transition-colors"
+            className="w-full mt-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-950 hover:bg-teal-800 dark:bg-teal-400 dark:text-slate-950 rounded-lg transition-colors"
           >
             {primaryCtaLabel}
           </button>

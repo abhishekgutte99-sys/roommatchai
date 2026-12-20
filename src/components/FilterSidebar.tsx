@@ -54,18 +54,17 @@ export function FilterSidebar({
 
   const content = (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5">
+        <div className="flex items-center gap-2 text-sm font-bold text-slate-950 dark:text-white">
           <SlidersHorizontal className="w-4 h-4 text-teal-700 dark:text-teal-400" />
-          <span>Filters</span>
+          <span>Refine</span>
         </div>
         <div className="flex items-center gap-2">
           {hasActiveFilters && (
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap"
             >
               <RotateCcw className="w-3 h-3" />
               Reset
@@ -84,65 +83,22 @@ export function FilterSidebar({
         </div>
       </div>
 
-      {/* City & Locality */}
-      <div className="space-y-3">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-          City & locality
-        </label>
-        <select
-          value={filters.city}
-          onChange={(e) => onChange({ ...filters, city: e.target.value })}
-          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600/40"
-        >
-          <option value="">All cities</option>
-          {POPULAR_CITIES.map((city) => (
-            <option key={city} value={city}>
-              {city}
-            </option>
-          ))}
-        </select>
-        <input
-          type="text"
-          value={filters.locality}
-          onChange={(e) => onChange({ ...filters, locality: e.target.value })}
-          placeholder="Area (e.g. Gachibowli, Indiranagar)"
-          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-600/40"
-        />
-        <div className="pt-1">
-          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 mb-1.5">
-            <span>Search radius</span>
-            <span className="font-mono-num font-medium text-slate-900 dark:text-slate-100">
-              {filters.radiusKm} km
-            </span>
-          </div>
-          <input
-            type="range"
-            min={2}
-            max={40}
-            step={1}
-            value={filters.radiusKm}
-            onChange={(e) => onChange({ ...filters, radiusKm: Number(e.target.value) })}
-            className="rm-slider w-full bg-slate-200 dark:bg-slate-700"
-          />
-        </div>
-      </div>
-
       {/* Budget & Currency */}
-      <div className="space-y-2.5 border-t border-slate-200/70 dark:border-slate-800/80 pt-5">
+      <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-bold text-slate-800 dark:text-slate-200">
             Max monthly rent
           </label>
-          <div className="inline-flex rounded-md p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+          <div className="inline-flex rounded-md p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
             {(['INR', 'USD'] as CurrencyCode[]).map((code) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => onCurrencyChange(code)}
-                className={`px-2 py-0.5 text-[11px] font-medium rounded transition-colors ${
+                className={`px-2 py-0.5 text-[11px] font-semibold rounded transition-colors ${
                   currency === code
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                    ? 'bg-white dark:bg-slate-950 text-slate-950 dark:text-white shadow-xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 {code === 'INR' ? '₹' : '$'}
@@ -151,7 +107,7 @@ export function FilterSidebar({
           </div>
         </div>
         <div className="flex items-baseline justify-between">
-          <span className="font-mono-num text-lg font-semibold text-slate-900 dark:text-slate-50">
+          <span className="font-mono-num text-xl font-bold text-slate-950 dark:text-white">
             {filters.maxRent >= 45000 ? `${formatMoney(45000, currency)}+` : formatMoney(filters.maxRent, currency)}
           </span>
           <span className="text-xs text-slate-500 dark:text-slate-400">per month</span>
@@ -167,9 +123,52 @@ export function FilterSidebar({
         />
       </div>
 
+      {/* Location */}
+      <div className="space-y-3 border-t border-slate-200/70 dark:border-slate-800/80 pt-5">
+        <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
+          City & area
+        </label>
+        <select
+          value={filters.city}
+          onChange={(e) => onChange({ ...filters, city: e.target.value })}
+          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600/40"
+        >
+          <option value="">All cities</option>
+          {POPULAR_CITIES.map((city) => (
+            <option key={city} value={city}>
+              {city}
+            </option>
+          ))}
+        </select>
+        <input
+          type="text"
+          value={filters.locality}
+          onChange={(e) => onChange({ ...filters, locality: e.target.value })}
+          placeholder="Locality or landmark..."
+          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-600/40"
+        />
+        <div className="pt-1">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 mb-1.5">
+            <span>Radius</span>
+            <span className="font-mono-num font-semibold text-slate-950 dark:text-white">
+              {filters.radiusKm} km
+            </span>
+          </div>
+          <input
+            type="range"
+            min={2}
+            max={40}
+            step={1}
+            value={filters.radiusKm}
+            onChange={(e) => onChange({ ...filters, radiusKm: Number(e.target.value) })}
+            className="rm-slider w-full bg-slate-200 dark:bg-slate-700"
+          />
+        </div>
+      </div>
+
       {/* Move-in timeline */}
       <div className="space-y-2.5 border-t border-slate-200/70 dark:border-slate-800/80 pt-5">
-        <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">
           Move-in timeline
         </span>
         <div className="grid grid-cols-2 gap-1.5">
@@ -180,9 +179,9 @@ export function FilterSidebar({
                 key={opt || 'any'}
                 type="button"
                 onClick={() => onChange({ ...filters, moveIn: opt })}
-                className={`px-2.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
+                className={`px-2.5 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-teal-700 text-white border-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:border-teal-500'
+                    ? 'bg-slate-950 text-white border-slate-950 dark:bg-teal-400 dark:text-slate-950 dark:border-teal-400'
                     : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
                 }`}
               >
@@ -196,7 +195,7 @@ export function FilterSidebar({
       {/* Room type & Gender preference */}
       <div className="space-y-4 border-t border-slate-200/70 dark:border-slate-800/80 pt-5">
         <div className="space-y-2">
-          <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">
             Room type
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -209,8 +208,8 @@ export function FilterSidebar({
                   onClick={() => onChange({ ...filters, roomType: type })}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                      ? 'bg-slate-950 text-white border-slate-950 dark:bg-white dark:text-slate-950 dark:border-white'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                   }`}
                 >
                   {type || 'All'}
@@ -221,8 +220,8 @@ export function FilterSidebar({
         </div>
 
         <div className="space-y-2">
-          <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-            Preferred flatmate
+          <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">
+            Flatmate preference
           </span>
           <div className="flex flex-wrap gap-1.5">
             {GENDER_PREFS.map((pref) => {
@@ -234,8 +233,8 @@ export function FilterSidebar({
                   onClick={() => onChange({ ...filters, genderPreference: pref })}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                      ? 'bg-slate-950 text-white border-slate-950 dark:bg-white dark:text-slate-950 dark:border-white'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                   }`}
                 >
                   {pref || 'All'}
@@ -246,9 +245,9 @@ export function FilterSidebar({
         </div>
       </div>
 
-      {/* Lifestyle Preferences */}
+      {/* Lifestyle habits */}
       <div className="space-y-2.5 border-t border-slate-200/70 dark:border-slate-800/80 pt-5">
-        <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">
           Lifestyle habits
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -261,8 +260,8 @@ export function FilterSidebar({
                 onClick={() => toggleTag(tag)}
                 className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-teal-50 text-teal-800 border-teal-600 dark:bg-teal-950/70 dark:text-teal-200 dark:border-teal-500'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-slate-100'
+                    ? 'bg-teal-50 text-teal-900 border-teal-700 dark:bg-teal-950/70 dark:text-teal-200 dark:border-teal-400 font-semibold'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-slate-950 dark:hover:text-slate-100'
                 }`}
               >
                 {tag}
@@ -274,7 +273,7 @@ export function FilterSidebar({
 
       {/* Verified toggle */}
       <label className="flex items-center justify-between gap-3 border-t border-slate-200/70 dark:border-slate-800/80 pt-5 cursor-pointer">
-        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+        <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
           Verified profiles only
         </span>
         <input
@@ -289,23 +288,21 @@ export function FilterSidebar({
 
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:block w-68 shrink-0">
-        <div className="sticky top-22 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5">
+      <aside className="hidden lg:block w-72 shrink-0">
+        <div className="sticky top-22 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-slate-900/95 p-5 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.06)]">
           {content}
         </div>
       </aside>
 
-      {/* Mobile slide-over drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex rm-fade-in">
           <button
             type="button"
             aria-label="Dismiss filters"
             onClick={onCloseMobile}
-            className="flex-1 bg-slate-950/50 backdrop-blur-[2px]"
+            className="flex-1 bg-slate-950/55 backdrop-blur-[2px]"
           />
-          <div className="w-[300px] max-w-[85vw] bg-white dark:bg-[#0F172A] h-full overflow-y-auto rm-scroll p-5 border-l border-slate-200 dark:border-slate-800 shadow-2xl">
+          <div className="rm-drawer-enter w-[310px] max-w-[85vw] bg-white dark:bg-[#0F172A] h-full overflow-y-auto rm-scroll p-5 border-l border-slate-200 dark:border-slate-800 shadow-2xl">
             {content}
           </div>
         </div>
